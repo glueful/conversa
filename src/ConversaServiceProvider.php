@@ -152,9 +152,24 @@ final class ConversaServiceProvider extends ServiceProvider
         return $c->has(LoggerInterface::class) ? $c->get(LoggerInterface::class) : new NullLogger();
     }
 
+    /**
+     * The route switches routes.php registers behind: `config key => default`, matching
+     * config/conversa.php. A switch (not an `if (config(...))` around loadRoutesFrom()) puts the
+     * value in the cached route table's signature, so flipping it rebuilds the table instead of
+     * serving stale routes.
+     *
+     * @var array<string, bool>
+     */
+    public const ROUTE_SWITCHES = [
+        'conversa.routes.enabled' => true,
+    ];
+
     public function register(ApplicationContext $context): void
     {
         $this->mergeConfig('conversa', require __DIR__ . '/../config/conversa.php');
+        foreach (self::ROUTE_SWITCHES as $key => $default) {
+            $this->declareRouteSwitch($key, $default);
+        }
     }
 
     public function boot(ApplicationContext $context): void
@@ -166,6 +181,7 @@ final class ConversaServiceProvider extends ServiceProvider
         $this->registerNotificationChannel($this->app->get(SmsChannel::class));
         $this->registerNotificationChannel($this->app->get(WhatsAppChannel::class));
 
+        // The routes file gates itself on the `conversa.routes.enabled` route switch.
         $this->loadRoutesFrom(__DIR__ . '/../routes.php');
 
         // Register extension metadata for CLI and diagnostics.

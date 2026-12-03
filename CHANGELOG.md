@@ -4,6 +4,8 @@ All notable changes to Conversa are documented here.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
 ### Added
 - **Route switch `conversa.routes.enabled`** (env `CONVERSA_ROUTES_ENABLED`, default on).
   Switching it off removes every `/conversa/*` HTTP route (message send and log, and the

@@ -8,6 +8,12 @@ use Glueful\Routing\Router;
 
 /** @var Router $router Router instance injected by ServiceProvider::loadRoutesFrom() */
 
+// Route switch `conversa.routes.enabled` (CONVERSA_ROUTES_ENABLED, default on): when off, none of
+// the /conversa/* routes (webhooks included) register; the channels and services stay active.
+if (!$router->routeSwitchEnabled('conversa.routes.enabled')) {
+    return;
+}
+
 $router->group(['prefix' => '/conversa'], function (Router $router) {
     // Message sending and log
     $router->post('/messages', [MessageController::class, 'store'])

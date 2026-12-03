@@ -106,6 +106,10 @@ CONVERSA_REDACT_PROVIDER_RESPONSE=true  # redact recipient/body fields from the 
 
 # Public base URL used to rebuild the callback URL Twilio signed when behind a proxy/LB
 CONVERSA_WEBHOOK_BASE_URL=https://api.example.com
+
+# Route switch (default true). false drops every /conversa/* route, webhooks included,
+# while the channels and ConversaService keep working (for hosts that mount their own API)
+CONVERSA_ROUTES_ENABLED=true
 ```
 
 ### Provider credentials

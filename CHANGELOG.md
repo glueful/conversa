@@ -4,6 +4,21 @@ All notable changes to Conversa are documented here.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
+### Added
+- **Route switch `conversa.routes.enabled`** (env `CONVERSA_ROUTES_ENABLED`, default on).
+  Switching it off removes every `/conversa/*` HTTP route (message send and log, and the
+  provider webhook endpoints) while the SMS/WhatsApp channels, drivers and `ConversaService` keep
+  working, for hosts that mount their own API. With it off, provider delivery-status webhooks
+  must be received by the host's own endpoints. It is a framework route switch declared by
+  `ConversaServiceProvider::register()` (`ConversaServiceProvider::ROUTE_SWITCHES`), so its value
+  is part of the cached route table's signature and flipping it rebuilds the table.
+
+### Upgrade notes
+- Requires `glueful/framework` ^1.96.0 (route switches).
+- No behaviour change by default: the switch is on, so every route registers as before.
+
 ## [0.6.0] - 2026-08-19
 
 ### Added
